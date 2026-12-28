@@ -1,0 +1,11 @@
+S.clear()
+S.noob("Hero","AK47",V(-30,8,-140),Z)
+S.noob("Mate","",V(-24,8,-140),Z)
+S.mob("scut","Grunt",V(0,8,-95),-Z,1)
+--ACT
+local h=C.actor("Hero") local g=C.actor("Mate")
+return C.capture("t0",6,function()
+ h:go({V(-30,0,-110),V(-10,0,-110)},25) g:go({V(-24,0,-100)},17)
+ task.wait(2.2) h:look(function() return drones and V(0,8,-95) or V(0,8,-95) end)
+ task.wait(1.5) h:burst(V(0,8,-95),6)
+end)

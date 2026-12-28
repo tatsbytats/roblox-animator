@@ -1,0 +1,15 @@
+S.clear()
+S.noob("Hero","AWM",V(150,30,110),Z,{hidden=true})
+S.noob("Kat","Katana",V(154,30,110),Z,{hidden=true})
+S.mob("boss","Boss",V(190,30,150),-Z,9)
+S.mob("diver","Brute",V(150,30,140),-Z,9)
+S.mob("roll","Roller",V(130,30,130),-Z,9)
+S.mob("lan","Lantern",V(110,30,130),-Z,9)
+S.mob("worm","Lugworm",V(240,30,130),-Z,9)
+S.mob("drift","Drifter",V(130,34,160),-Z,9)
+S.mob("urch","Urchin",V(170,30,120),-Z,9)
+--ACT
+C.actor("Hero") C.actor("Kat")
+local r=C.capture("t1",4)
+local o={} for _,e in C.takes.t1.list do local lo,hi=Vector3.one*1e9,Vector3.one*-1e9 for p,d in e.parts do local c=d.cf[100] if c and p.Transparency<.95 then lo=lo:Min(c.Position-p.Size/2) hi=hi:Max(c.Position+p.Size/2) end end o[#o+1]=e.name.." "..tostring((lo+hi)/2).." size "..tostring(hi-lo) end
+return r.."\n"..table.concat(o,"\n")
